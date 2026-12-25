@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Agent SKILL.md, Cursor .mdc &amp; Claude Slash Command Studio + Linter</title>
+  <meta name="description" content="Write once visually and export ready-to-use .claude/skills/SKILL.md, Cursor .cursor/rules/*.mdc, and .claude/commands/*.md in 1 ZIP — or lint existing Agent Skills for trigger clarity, context bloat, and unsafe allowed-tools. 100% browser-local, MIT." />
+  <link rel="canonical" href="https://wei1212wei.github.io/ai-skill-builder/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Agent SKILL.md &amp; Cursor .mdc Studio + 10-Rule Linter" />
+  <meta property="og:description" content="Build cross-platform Agent Skills (SKILL.md + Cursor .mdc + Claude /command) with 6 production templates, 1-click ZIP bundle, and a 10-rule trigger & token-budget linter." />
+  <meta property="og:url" content="https://wei1212wei.github.io/ai-skill-builder/" />
+  <style>
+    :root {
+      --bg:#0b1120; --panel:#0f172a; --border:#1e293b; --ink:#f1f5f9;
+      --muted:#94a3b8; --teal:#14b8a6; --amber:#fbbf24; --danger:#f87171; --ok:#34d399;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Inter",sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .topbar { background:#020617; border-bottom:1px solid #1e293b; padding:10px 16px; font-size:13px; }
+    .topbar-inner { max-width:1240px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; align-items:center; }
+    .topbar a { color:#cbd5e1; text-decoration:none; font-weight:600; margin-right:12px; }
+    .topbar a:hover, .topbar a.active { color:#5eead4; }
+    .wrap { max-width:1240px; margin:0 auto; padding:24px 16px 64px; }
+    .badge { display:inline-block; background:#134e4a; color:#5eead4; border:1px solid #0f766e; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+    h1 { margin:0 0 8px; font-size:clamp(24px,3.5vw,34px); letter-spacing:-0.02em; }
+    .sub { margin:0 0 18px; color:var(--muted); max-width:860px; font-size:15px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+    .tab-btn { background:var(--panel); color:var(--muted); border:1px solid var(--border); padding:9px 15px; border-radius:10px; font-size:13.5px; font-weight:700; cursor:pointer; }
+    .tab-btn.active { background:#0f766e; color:#f0fdfa; border-color:#14b8a6; }
+    .grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:20px; align-items:start; }
+    @media (max-width:960px) { .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:16px; }
+    .panel h2 { margin:0 0 10px; font-size:15.5px; color:#e2e8f0; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .presets { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:8px; margin-bottom:6px; }
+    .preset-btn { background:#020617; border:1px solid #26354d; border-radius:9px; padding:9px 10px; text-align:left; color:var(--ink); cursor:pointer; font-size:12.5px; }
+    .preset-btn:hover, .preset-btn.active { border-color:var(--teal); background:#0c1f2c; }
+    .preset-btn strong { display:block; color:#5eead4; margin-bottom:2px; font-size:13px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media (max-width:560px) { .row2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:12.5px; font-weight:700; color:#cbd5e1; margin-bottom:4px; }
+    .field { margin-bottom:11px; }
+    input[type="text"], select, textarea {
+      width:100%; background:#020617; color:var(--ink); border:1px solid #334155; border-radius:8px;
+      padding:8px 10px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    textarea { line-height:1.5; resize:vertical; }
+    .toggle { display:inline-flex; align-items:center; gap:7px; font-size:13px; color:#cbd5e1; cursor:pointer; margin-top:4px; }
+    pre.codebox { background:#020617; border:1px solid #1e293b; border-radius:10px; padding:14px; overflow:auto; max-height:480px; font-size:12.5px; line-height:1.5; color:#e2e8f0; margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .btn { background:#1e293b; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:8px 13px; font-size:13px; font-weight:700; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn:hover { background:#334155; }
+    .btn-primary { background:#0f766e; border-color:#14b8a6; color:#f0fdfa; }
+    .btn-amber { background:#d97706; border-color:#f59e0b; color:#0f172a; }
+    .sev-tag { display:inline-block; font-size:11px; font-weight:800; padding:2px 7px; border-radius:5px; margin-right:6px; background:#1e293b; }
+    .sev-tag.CRITICAL { background:#7f1d1d; color:#fecaca; }
+    .sev-tag.HIGH { background:#7c2d12; color:#fed7aa; }
+    .sev-tag.MEDIUM { background:#78350f; color:#fef08a; }
+    .sev-tag.LOW { background:#0c4a6e; color:#bae6fd; }
+    .sev-tag.INFO { background:#134e4a; color:#99f6e4; }
+    .score-banner { display:flex; align-items:center; justify-content:space-between; gap:12px; background:#020617; border:1px solid #1e293b; border-radius:12px; padding:14px 16px; margin-bottom:14px; flex-wrap:wrap; }
+    .score-num { font-size:32px; font-weight:800; line-height:1; }
+    .score-A { color:var(--ok); } .score-B { color:#38bdf8; } .score-C { color:var(--amber); } .score-D, .score-F { color:var(--danger); }
+    .finding { border-left:4px solid #475569; background:#020617; border-radius:8px; padding:10px 12px; margin-bottom:10px; }
+    .finding.CRITICAL { border-left-color:#ef4444; } .finding.HIGH { border-left-color:#f97316; } .finding.MEDIUM { border-left-color:#fbbf24; } .finding.LOW { border-left-color:#38bdf8; } .finding.INFO { border-left-color:#14b8a6; }
+    .finding p { margin:4px 0 0; font-size:13px; color:var(--muted); }
+    .toast { font-size:12.5px; color:#5eead4; min-height:18px; margin-top:8px; }
+    .hidden { display:none !important; }
+    .cta-box { background:linear-gradient(135deg,#0f172a 0%,#132a3e 100%); border:1px solid #0f766e; border-radius:14px; padding:18px 20px; margin-top:24px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .cta-box h3 { margin:0 0 4px; font-size:16px; color:#5eead4; }
+    .cta-box p { margin:0; font-size:13.5px; color:#cbd5e1; max-width:720px; }
+    footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; }
+    footer a { color:#94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <strong>LocalFirst Indie Studio · 26 Free Zero-Backend Tools</strong>
+      <nav>
+        <a href="https://wei1212wei.github.io/?lang=en">🏠 All 26 Tools</a>
+        <a href="https://wei1212wei.github.io/ai-skill-builder/" class="active">🧩 SKILL.md Studio</a>
+        <a href="https://wei1212wei.github.io/claude-hooks-builder/">🛡️ Claude Hooks</a>
+        <a href="https://wei1212wei.github.io/env-secret-redactor/">🔐 Secret Redactor</a>
+        <a href="https://wei1212wei.github.io/agents-md-generator/">🤖 AGENTS.md</a>
+        <a href="https://wei1212wei.github.io/mcp-schema-builder/">🔌 MCP Builder</a>
+        <a href="https://wei1212wei.github.io/llm-token-cost-calculator/">🔢 LLM Cost</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="badge">100% Browser-Local · Claude Code SKILL.md + Cursor .mdc + /slash Command</div>
+    <h1>Agent SKILL.md &amp; Cursor .mdc Studio + Quality Linter</h1>
+    <p class="sub">Write your coding agent workflow once and export spec-clean <code>.claude/skills/&lt;name>/SKILL.md</code>, <code>.cursor/rules/&lt;name>.mdc</code>, and <code>.claude/commands/&lt;name>.md</code> in 1 local <code>.zip</code> — or audit existing skills for weak triggers, context bloat, and unsafe <code>allowed-tools</code>.</p>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tabBuilderBtn">🧩 1. Cross-Agent Skill Builder (3 Formats + ZIP)</button>
+      <button type="button" class="tab-btn" id="tabLinterBtn">🔍 2. Paste &amp; Lint Existing SKILL.md / .mdc (10 Rules)</button>
+    </div>
+
+    <!-- TAB 1: BUILDER -->
+    <div id="tabBuilder" class="grid">
+      <div>
+        <div class="panel">
+          <h2>1. Production Skill Templates (1-Click Load)</h2>
+          <div class="presets" id="presetGrid"></div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Frontmatter, Triggers &amp; Workflow</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="skillName">Skill Slug (lowercase-hyphen)</label>
+              <input type="text" id="skillName" />
+            </div>
+            <div class="field">
+              <label for="skillTitle">Display Title</label>
+              <input type="text" id="skillTitle" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="skillDesc">Description (Include WHAT + "Use when..." + "Do not use...")</label>
+            <textarea id="skillDesc" rows="3"></textarea>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="allowedTools">Claude allowed-tools (scoped prefixes)</label>
+              <input type="text" id="allowedTools" />
+            </div>
+            <div class="field">
+              <label for="cursorGlobs">Cursor .mdc globs</label>
+              <input type="text" id="cursorGlobs" />
+            </div>
+          </div>
+
+          <div class="row2" style="margin-bottom:10px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="modelSelect">Claude Model Hint</label>
+              <select id="modelSelect">
+                <option value="inherit">inherit (default)</option>
+                <option value="sonnet">sonnet</option>
+                <option value="opus">opus</option>
+                <option value="haiku">haiku</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0; display:flex; align-items:end; padding-bottom:6px;">
+              <label class="toggle"><input type="checkbox" id="alwaysApplyCheck" /> Cursor alwaysApply: true</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="workflowSteps">Workflow Steps (1 step per line)</label>
+            <textarea id="workflowSteps" rows="5"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="guardrails">Guardrails &amp; Constraints (1 rule per line)</label>
+            <textarea id="guardrails" rows="4"></textarea>
+          </div>
+
+          <div class="field" style="margin-bottom:0;">
+            <label for="outputFormat">Expected Output &amp; Verification Contract</label>
+            <textarea id="outputFormat" rows="2"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE 3-FORMAT OUTPUT -->
+      <div class="panel">
+        <h2>
+          Live Export Preview
+          <span id="liveScoreBadge" class="sev-tag INFO">Score 100/100 (A)</span>
+        </h2>
+        <div class="tabs" style="margin-bottom:10px;">
+          <button type="button" class="tab-btn active" data-fmt="skill" style="padding:6px 11px;font-size:12.5px;">📄 SKILL.md</button>
+          <button type="button" class="tab-btn" data-fmt="cursor" style="padding:6px 11px;font-size:12.5px;">⚡ Cursor .mdc</button>
+          <button type="button" class="tab-btn" data-fmt="command" style="padding:6px 11px;font-size:12.5px;">⌨️ Claude /command</button>
+        </div>
+        <div id="exportPathHint" style="font-size:12px; color:#5eead4; margin-bottom:8px; font-family:ui-monospace,monospace;"></div>
+        <pre class="codebox" id="codePreview"></pre>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyCurrentBtn">📋 Copy Current File</button>
+          <button type="button" class="btn btn-primary" id="downloadZipBtn">📦 Download All 3 Formats (.zip)</button>
+        </div>
+        <div class="toast" id="builderToast"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LINTER -->
+    <div id="tabLinter" class="grid hidden">
+      <div class="panel">
+        <h2>Paste Existing SKILL.md or Cursor .mdc</h2>
+        <textarea id="lintInput" rows="18" spellcheck="false"></textarea>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="runLintBtn">🔍 Run 10-Rule Quality Audit</button>
+          <button type="button" class="btn" id="loadBadSampleBtn">⚠️ Load Flawed Skill Sample</button>
+          <button type="button" class="btn" id="loadFromBuilderBtn">↩️ Import From Builder</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Quality &amp; Trigger Audit Report</h2>
+        <div class="score-banner">
+          <div>
+            <div style="font-size:12px; color:var(--muted); text-transform:uppercase; font-weight:700;">Skill Quality Score</div>
+            <div class="score-num score-A" id="lintScoreNum">--</div>
+          </div>
+          <div id="lintStats" style="font-size:13px; color:#cbd5e1; text-align:right;"></div>
+        </div>
+        <div id="lintFindings"></div>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <div>
+        <h3>Want 50 Production AI Coding Prompts + 10 Concise Stack Rules Ready to Drop Into Any Repo?</h3>
+        <p>Pair your custom Agent Skills with our <strong>2026 AI Coding Agent Playbook &amp; 50-Prompt Vault</strong>: 10 lean (&lt;35-line) stack-specific <code>AGENTS.md</code>/<code>CLAUDE.md</code> templates, 50 debugging &amp; refactoring prompts (Markdown + PromptSlash JSON), and a zero-dep log secret redactor CLI — <strong>$3.75 one-time</strong> (25% off $5 with code <code>LAUNCH25</code>).</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-amber" href="https://weiwave3.gumroad.com/l/ai-coding-vault/LAUNCH25" target="_blank" rel="noopener">Get AI Coding Vault ($3.75) →</a>
+        <a class="btn" href="https://weiwave3.gumroad.com/l/dpxrvc" target="_blank" rel="noopener">Free $0+ Starter Pack</a>
+      </div>
+    </div>
+
+    <footer>
+      <div>MIT Open Source · 100% Browser-Local · Zero Server Uploads · <a href="https://github.com/wei1212wei/ai-skill-builder" target="_blank" rel="noopener">GitHub Source</a></div>
+      <div>
+        AI Coding Suite:
+        <a href="https://wei1212wei.github.io/claude-hooks-builder/">Claude Hooks</a> ·
+        <a href="https://wei1212wei.github.io/env-secret-redactor/">Secret Redactor</a> ·
+        <a href="https://wei1212wei.github.io/agents-md-generator/">AGENTS.md</a> ·
+        <a href="https://wei1212wei.github.io/mcp-schema-builder/">MCP Schema</a> ·
+        <a href="https://wei1212wei.github.io/repo-to-prompt-local/">Repo2Prompt</a> ·
+        <a href="https://wei1212wei.github.io/llm-token-cost-calculator/">LLM Cost</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import {
+      SKILL_TEMPLATES,
+      sanitizeSlug,
+      buildSkillMarkdown,
+      buildCursorMdc,
+      buildClaudeCommand,
+      lintSkillMarkdown,
+      buildStoreZip,
+    } from './skill.js';
+
+    const $ = (id) => document.getElementById(id);
+    let activePreset = 'pr-security-reviewer';
+    let activeFormat = 'skill';
+
+    function toast(msg) {
+      const el = $('builderToast');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 3000);
+    }
+
+    function readFormState() {
+      return {
+        name: $('skillName').value,
+        title: $('skillTitle').value,
+        description: $('skillDesc').value,
+        allowedTools: $('allowedTools').value,
+        globs: $('cursorGlobs').value,
+        model: $('modelSelect').value,
+        alwaysApply: $('alwaysApplyCheck').checked,
+        workflowSteps: $('workflowSteps').value,
+        guardrails: $('guardrails').value,
+        outputFormat: $('outputFormat').value,
+      };
+    }
+
+    function loadPreset(key) {
+      const tpl = SKILL_TEMPLATES[key];
+      if (!tpl) return;
+      activePreset = key;
+      $('skillName').value = tpl.name;
+      $('skillTitle').value = tpl.title;
+      $('skillDesc').value = tpl.description;
+      $('allowedTools').value = tpl.allowedTools;
+      $('cursorGlobs').value = tpl.globs;
+      $('modelSelect').value = tpl.model || 'inherit';
+      $('alwaysApplyCheck').checked = Boolean(tpl.alwaysApply);
+      $('workflowSteps').value = tpl.workflowSteps.join('\n');
+      $('guardrails').value = tpl.guardrails.join('\n');
+      $('outputFormat').value = tpl.outputFormat;
+      renderPresets();
+      renderPreview();
+    }
+
+    function renderPresets() {
+      const grid = $('presetGrid');
+      grid.innerHTML = '';
+      for (const [key, tpl] of Object.entries(SKILL_TEMPLATES)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'preset-btn' + (activePreset === key ? ' active' : '');
+        btn.innerHTML = `<strong>${tpl.title}</strong><span>${tpl.name}</span>`;
+        btn.addEventListener('click', () => loadPreset(key));
+        grid.appendChild(btn);
+      }
+    }
+
+    function renderPreview() {
+      const st = readFormState();
+      const slug = sanitizeSlug(st.name);
+      const skillMd = buildSkillMarkdown(st);
+      const cursorMdc = buildCursorMdc(st);
+      const cmdMd = buildClaudeCommand(st);
+
+      let content = skillMd;
+      let path = `.claude/skills/${slug}/SKILL.md`;
+      if (activeFormat === 'cursor') {
+        content = cursorMdc;
+        path = `.cursor/rules/${slug}.mdc`;
+      } else if (activeFormat === 'command') {
+        content = cmdMd;
+        path = `.claude/commands/${slug}.md`;
+      }
+
+      $('exportPathHint').textContent = `Target path: ${path}`;
+      $('codePreview').textContent = content;
+
+      const report = lintSkillMarkdown(skillMd);
+      const badge = $('liveScoreBadge');
+      badge.textContent = `SKILL.md Quality ${report.score}/100 (${report.grade}) · ~${report.approxTokens} tok`;
+      badge.className = 'sev-tag ' + (report.score >= 90 ? 'INFO' : report.score >= 70 ? 'MEDIUM' : 'CRITICAL');
+    }
+
+    function runLint() {
+      const report = lintSkillMarkdown($('lintInput').value);
+      const numEl = $('lintScoreNum');
+      numEl.textContent = `${report.score}/100 (${report.grade})`;
+      numEl.className = `score-num score-${report.grade}`;
+      $('lintStats').innerHTML = `Lines: <strong>${report.lineCount}</strong> · Est. Tokens: <strong>~${report.approxTokens}</strong>`;
+
+      const list = $('lintFindings');
+      if (report.findings.length === 0) {
+        list.innerHTML = '<div class="finding INFO"><span class="sev-tag INFO">PASS</span><strong>Zero trigger, schema, or token-bloat issues found.</strong><p>Frontmatter, trigger boundaries, scoped tools, and length budget are all clean.</p></div>';
+        return;
+      }
+      list.innerHTML = report.findings.map((f) =>
+        `<div class="finding ${f.severity}"><span class="sev-tag ${f.severity}">${f.severity}</span><strong>${f.title}</strong><p>${f.detail}</p></div>`
+      ).join('');
+    }
+
+    ['skillName', 'skillTitle', 'skillDesc', 'allowedTools', 'cursorGlobs', 'modelSelect', 'alwaysApplyCheck', 'workflowSteps', 'guardrails', 'outputFormat']
+      .forEach((id) => {
+        $(id).addEventListener('input', () => { activePreset = ''; renderPresets(); renderPreview(); });
+        $(id).addEventListener('change', () => { activePreset = ''; renderPresets(); renderPreview(); });
+      });
+
+    document.querySelectorAll('.tab-btn[data-fmt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-fmt]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFormat = btn.dataset.fmt;
+        renderPreview();
+      });
+    });
+
+    $('copyCurrentBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText($('codePreview').textContent);
+      toast('Copied file to clipboard!');
+    });
+
+    $('downloadZipBtn').addEventListener('click', () => {
+      const st = readFormState();
+      const slug = sanitizeSlug(st.name);
+      const zip = buildStoreZip([
+        { name: `.claude/skills/${slug}/SKILL.md`, data: buildSkillMarkdown(st) },
+        { name: `.cursor/rules/${slug}.mdc`, data: buildCursorMdc(st) },
+        { name: `.claude/commands/${slug}.md`, data: buildClaudeCommand(st) },
+      ]);
+      const url = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-agent-skill-kit.zip`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast(`Downloaded ${slug}-agent-skill-kit.zip (3 cross-agent files)`);
+    });
+
+    $('tabBuilderBtn').addEventListener('click', () => {
+      $('tabBuilderBtn').classList.add('active');
+      $('tabLinterBtn').classList.remove('active');
+      $('tabBuilder').classList.remove('hidden');
+      $('tabLinter').classList.add('hidden');
+    });
+
+    $('tabLinterBtn').addEventListener('click', () => {
+      $('tabLinterBtn').classList.add('active');
+      $('tabBuilderBtn').classList.remove('active');
+      $('tabLinter').classList.remove('hidden');
+      $('tabBuilder').classList.add('hidden');
+      if (!$('lintInput').value.trim()) {
+        $('lintInput').value = buildSkillMarkdown(readFormState());
+      }
+      runLint();
+    });
+
+    $('runLintBtn').addEventListener('click', runLint);
+    $('loadFromBuilderBtn').addEventListener('click', () => {
+      $('lintInput').value = buildSkillMarkdown(readFormState());
+      runLint();
+    });
+    $('loadBadSampleBtn').addEventListener('click', () => {
+      $('lintInput').value = `---
+name: My Bad Skill!
+description: "Helps with code"
+allowed-tools: Bash(*)
+alwaysApply: true
+---
+Just fix the code quickly and make it nice.`;
+      runLint();
+    });
+
+    loadPreset('pr-security-reviewer');
+  </script>
+</body>
+</html>
